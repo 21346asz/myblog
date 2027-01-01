@@ -7,6 +7,9 @@ keywords = ["博客", "技术", "生活"]
 default_theme = "auto" # 明暗主题：light / dark / auto
 date_format = "2006-01-02"
 
+[cookieconsent]
+  enable = false
+
 # 作者信息
 [author]
   name = "1urkers"
