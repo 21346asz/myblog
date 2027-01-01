@@ -1,3 +1,11 @@
 # -- 模块配置 --
 [hugoVersion]
   min = "0.161.0"
+
+# 保留本地模板目录，并为 FixIt 的原始脚本模板提供独立入口。
+[[mounts]]
+  source = "layouts"
+  target = "layouts"
+[[mounts]]
+  source = "themes/FixIt/layouts/_partials/plugin/script.html"
+  target = "layouts/_partials/upstream/fixit-script.html"

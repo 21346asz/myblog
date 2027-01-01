@@ -1,0 +1,8 @@
+{{- /* Inline only the small synchronous theme initializer. Keep the theme's
+       original pipeline for deferred scripts and development source maps. */ -}}
+{{- if and hugo.IsProduction (eq .Source "js/head/index.ts") -}}
+  {{- $js := dict "Resource" (resources.Get .Source) "Build" .Build | partial "function/js-build.html" -}}
+  <script>{{ $js.Content | safeJS }}</script>
+{{- else -}}
+  {{- partial "upstream/fixit-script.html" . -}}
+{{- end -}}

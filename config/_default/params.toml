@@ -6,6 +6,7 @@ description = "1urkers 的渗透测试笔记，记录靶机复盘、Web 安全�
 keywords = ["博客", "技术", "生活"]
 default_theme = "auto" # 明暗主题：light / dark / auto
 date_format = "2006-01-02"
+fingerprint = "sha256"
 
 [cookieconsent]
   enable = false
@@ -48,12 +49,9 @@ date_format = "2006-01-02"
   GitHub = "https://github.com/21346asz"
   RSS = true
 
-# 额外样式表：霞鹜文楷的 @font-face（97 个 unicode-range 子集，浏览器只下用到的那几片）
-# 文件在 assets/css/wenkai.css，字体在 static/fonts/wenkai/
-[library.css]
-  wenkai = "css/wenkai.css"
-  # 注释下一行即可恢复原来的文楷排版
-  reading = "css/reading.css"
+# 在页面头部合并加载字体和阅读样式
+[custom_partials]
+  head = ["reading-head.html"]
 
 # 配色主题：青绿（清爽）
 # 覆盖主题默认 SCSS 变量；颜色须用十六进制或 CSS 函数（如 rgba）

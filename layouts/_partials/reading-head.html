@@ -1,0 +1,22 @@
+{{- /* Keep the original subsets first so new characters still have a fallback.
+       The later faces take precedence for glyphs in the compact packs. */ -}}
+{{- $home := resources.Get "fonts/wenkai/home.woff2" | fingerprint -}}
+{{- $posts := resources.Get "fonts/wenkai/posts.woff2" | fingerprint -}}
+{{- $core := (resources.Get "css/wenkai-core.css").Content -}}
+{{- $core = replace $core "../fonts/wenkai/home.woff2" $home.RelPermalink -}}
+{{- $core = replace $core "../fonts/wenkai/posts.woff2" $posts.RelPermalink -}}
+{{- $styles := slice (resources.Get "css/wenkai.css") (resources.FromString "css/wenkai-versioned.css" $core) (resources.Get "css/reading.css") -}}
+{{- $css := $styles | resources.Concat "css/blog-reading.css" | minify | fingerprint -}}
+<link rel="preload" as="font" type="font/woff2" href="{{ $home.RelPermalink }}" crossorigin>
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{- if and .IsHome (eq .RelPermalink (relLangURL "")) site.Params.home.profile.enable -}}
+  {{- with $img := resources.Get site.Params.author.avatar -}}
+    {{- /* Match the responsive candidates in FixIt's home/profile partial. */ -}}
+    {{- $images := slice -}}
+    {{- range $size := slice 96 144 192 -}}
+      {{- $scaled := $img.Process (printf "fill center %dx%d webp" $size $size) -}}
+      {{- $images = $images | append (printf "%s %dw" $scaled.RelPermalink $size) -}}
+    {{- end -}}
+    <link rel="preload" as="image" {{ printf "imagesrcset=%q" (delimit $images ", ") | safeHTMLAttr }} imagesizes="100vw" fetchpriority="high">
+  {{- end -}}
+{{- end -}}

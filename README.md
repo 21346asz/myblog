@@ -59,6 +59,20 @@ git push origin main
 
 推送到 `main` 会触发 [GitHub Actions](.github/workflows/deploy.yml) 发布到 GitHub Pages。文章未出现时，检查文章是否位于 `content/posts/`、是否已提交、是否仍为草稿、发布日期是否在未来，再查看 Actions 日志。可用 `hugo list drafts` 和 `hugo list future` 排查。
 
+## 字体与首屏加载
+
+[阅读样式模板](layouts/_partials/reading-head.html) 合并字体和正文样式，提前加载文楷首页字包。文章里的其他常用字由补充包提供。新文章遇到未收录的字时，浏览器会加载原有文楷分包。日常写作和部署无需 Python。
+
+如果首页文章变化较大，可在安装了 FontTools 和 Brotli 的 Python 环境中重新生成两个字包。使用独立的正式构建目录，避免草稿进入字表。
+
+```powershell
+hugo --minify --destination resources/_gen/font-site --cleanDestinationDir
+python scripts/build-fonts.py resources/_gen/font-site
+.\scripts\check.ps1
+```
+
+将 `assets/css/wenkai-core.css` 和 `assets/fonts/wenkai/` 下的 `home.woff2`、`posts.woff2` 一起提交。升级 FixIt 后检查首页头像的响应式尺寸，以及 [脚本模板](layouts/_partials/plugin/script.html) 引用的主题路径。
+
 ## 维护入口
 
 | 需要调整的内容 | 文件或目录 |
