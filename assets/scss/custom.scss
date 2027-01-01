@@ -47,12 +47,6 @@ body {
       light-dark(rgba(56, 189, 248, 0.20), rgba(56, 189, 248, 0.10)),
       transparent 66%
     ),
-    // 左下一点点暖色，避免整页只有一种冷色
-    radial-gradient(
-      42rem 26rem at 2% 32rem,
-      light-dark(rgba(251, 191, 36, 0.07), rgba(251, 191, 36, 0.03)),
-      transparent 70%
-    ),
     // 顶部往下渐隐，光晕不会在页面中部硬切
     linear-gradient(
       180deg,
@@ -74,16 +68,7 @@ body {
 }
 
 // ---------------------------------------------------------------------
-// 4. 首页头像：外圈柔光 + 悬停微浮
-// ---------------------------------------------------------------------
-.home-profile .home-avatar img {
-  box-shadow:
-    0 0 0 0.3618em light-dark(rgba(13, 148, 136, 0.08), rgba(45, 212, 191, 0.1)),
-    0 0.75rem 2rem -0.5rem light-dark(rgba(13, 148, 136, 0.22), rgba(45, 212, 191, 0.18));
-}
-
-// ---------------------------------------------------------------------
-// 5. 首页文章卡片：白底 → 微透明玻璃感 + 悬停轻抬
+// 首页文章卡片：白底 → 微透明玻璃感 + 悬停轻抬
 // ---------------------------------------------------------------------
 .home.posts .home-posts .summary {
   background-color: light-dark(rgba(255, 255, 255, 0.72), rgba(31, 37, 45, 0.62));
@@ -99,7 +84,7 @@ body {
 }
 
 // ---------------------------------------------------------------------
-// 6. 标题与正文：楷体笔画细，标题压一档字重、行距放松一点
+// 标题与正文：楷体笔画细，标题压一档字重、行距放松一点
 // ---------------------------------------------------------------------
 .page .content,
 .page .single-title {
@@ -118,5 +103,190 @@ body {
   b,
   strong {
     color: light-dark(#2c3540, #c3ccd6);
+  }
+}
+
+// ---------------------------------------------------------------------
+// 首页头像区：渐变描边圆环 + 名字强调色 + 细分隔线 + 松开的副标题
+// ---------------------------------------------------------------------
+.home .home-profile {
+  // 头像：用 padding + 渐变背景做出 3px 渐变圆环，比纯阴影更有质感
+  .home-avatar img {
+    padding: 3px;
+    background: linear-gradient(
+      145deg,
+      light-dark(#0d9488, #2dd4bf),
+      light-dark(#38bdf8, #7dd3fc) 55%,
+      light-dark(#0d9488, #2dd4bf)
+    );
+    box-shadow:
+      0 0 0 4px light-dark(rgba(13, 148, 136, 0.06), rgba(45, 212, 191, 0.08)),
+      0 1rem 2.25rem -0.75rem light-dark(rgba(13, 148, 136, 0.35), rgba(45, 212, 191, 0.28));
+  }
+
+  // 名字：稍大、加字距。用纯色而不是渐变填充——标题里有 emoji 时（如 😊），
+  // background-clip: text 会把 emoji 也一起裁成单色色块，变成一颗糊掉的圆点。
+  .home-title {
+    padding: 0.75rem 0 0;
+    font-size: 1.875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: light-dark(#0f766e, #5eead4);
+    text-shadow: 0 0.5rem 1.5rem light-dark(rgba(13, 148, 136, 0.18), rgba(45, 212, 191, 0.12));
+  }
+
+  // 名字下方一条居中的渐隐细线，把标题和副标题分开
+  .home-title:not(:empty)::after {
+    content: '';
+    display: block;
+    width: 2.5rem;
+    height: 2px;
+    margin: 0.85rem auto 0;
+    border-radius: 2px;
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      light-dark(rgba(13, 148, 136, 0.55), rgba(45, 212, 191, 0.45)) 50%,
+      transparent
+    );
+  }
+
+  // 副标题：打字机效果。等宽字 + 大字距 = 终端里打字的观感，
+  // 光标从 "|" 字符改画成一根圆头竖条，比字符本身干净得多。
+  .home-subtitle {
+    padding: 0.75rem 0 0.25rem;
+    font-family: 'JetBrains Mono', 'WenKai CJK', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: light-dark(#516b6b, #8fa5a5);
+
+    .typeit {
+      // TypeIt 用这些变量渲染光标，改它们才能覆盖内置样式
+      --ti-cursor-color: transparent; // 字符本身透明，只留下面画的竖条
+      --ti-cursor-font-family: 'JetBrains Mono', monospace;
+      --ti-cursor-transform: translateX(0);
+    }
+
+    .typeit .ti-cursor {
+      height: 1.05em;
+      margin-inline-start: 0.15em;
+      border-inline-start: 2px solid light-dark(#0d9488, #2dd4bf);
+      border-radius: 2px;
+      vertical-align: -0.12em;
+    }
+  }
+
+  // 社交图标：加大点击区、加一圈淡边框，悬停时描边亮起来
+  .links {
+    gap: 0.35rem;
+    padding-block: 1rem 0;
+    font-size: 1.25rem;
+
+    a {
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 1px solid light-dark(rgba(15, 23, 42, 0.06), rgba(255, 255, 255, 0.08));
+
+      &:hover,
+      &:focus-visible {
+        border-color: light-dark(rgba(13, 148, 136, 0.35), rgba(45, 212, 191, 0.35));
+      }
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .home .home-profile {
+    .home-title {
+      font-size: 1.625rem;
+    }
+
+    .home-subtitle {
+      letter-spacing: 0.08em;
+    }
+  }
+}
+
+:root {
+  --blog-accent: light-dark(#0f766e, #5eead4);
+  --blog-line: light-dark(#0f766e26, #5eead433);
+  --blog-tint: light-dark(#0d94880d, #2dd4bf12);
+}
+
+.home.posts .home-posts .summary {
+  border: 1px solid var(--blog-line);
+  border-radius: 1rem;
+  .single-title {
+    font-size: clamp(1.15rem, 1rem + 0.65vw, 1.45rem);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .post-meta {
+    font-size: 0.82rem;
+    color: light-dark(#586975, #abbcc6);
+  }
+  &:focus-within, &:hover {
+    border-color: var(--blog-accent);
+  }
+}
+
+article.page.single #content {
+  line-height: 1.85;
+  h2 {
+    margin-top: 2em;
+    border-inline-start: 0.18em solid var(--blog-accent);
+    padding-inline-start: 0.5em;
+    line-height: 1.45;
+  }
+  blockquote:not(.admonition) {
+    background: var(--blog-tint);
+    border-inline-start: 3px solid var(--blog-accent);
+    border-radius: 0 0.6rem 0.6rem 0;
+    padding: 0.65rem 1rem;
+    color: inherit;
+    > :first-child { margin-top: 0; }
+    > :last-child { margin-bottom: 0; }
+  }
+  .highlight {
+    border: 1px solid var(--blog-line);
+    border-radius: 0.65rem;
+    overflow: clip;
+    line-height: 1.6;
+  }
+  .code-header { border-bottom: 1px solid var(--blog-line); }
+}
+
+.toc-content a.active {
+  color: var(--blog-accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.platform-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1.25rem auto 2rem;
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.5em 0.85em;
+    border: 1px solid var(--blog-line);
+    border-radius: 2em;
+    color: var(--blog-accent);
+    background: var(--blog-tint);
+    font-size: 0.9rem;
+    &:hover, &:focus-visible { border-color: currentColor; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home.posts .home-posts .summary {
+    transition: none;
+    &:hover { translate: none; }
   }
 }

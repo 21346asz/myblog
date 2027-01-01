@@ -1,162 +1,74 @@
-# 我的博客
+# 1urkers 的博客
 
-Hugo + FixIt 主题的中文博客，部署在 GitHub Pages 上，push 即自动发布。
+[访问博客](https://blog.1urkers.cn/) · Hugo + FixIt · 渗透测试笔记与靶机复盘
 
-## 环境要求
+## 本地运行
 
-- **Hugo extended**：已安装到 `D:\wArn\tool\hugo`，并加入用户 PATH（新终端直接可用 `hugo` 命令）
-- **Dart Sass**：FixIt 主题用它编译样式，已安装到 `D:\wArn\tool\dart-sass`，并加入用户 PATH
-- **Git**
+在仓库根目录执行以下命令。部署环境使用 Hugo Extended 0.166.0 和 Dart Sass 1.104.0，本地需能直接运行 Git、Hugo 和 Sass。
 
-> 提示：Hugo 0.166 不再内置 Sass 编译器，所以必须有 Dart Sass；两者都已配好，正常不用管。
-
-## 日常写作三步
-
-```bash
-# 1. 新建文章（在 D:\MyBlog 下执行）
-hugo new content posts/我的新文章/index.md
-# 然后编辑文件，把 draft: true 改为 false，写正文，图片放同目录
-
-# 2. 本地预览
-hugo server -D        # 打开 http://localhost:1313
-
-# 3. 发布
-git add -A
-git commit -m "新增文章"
-git push
+```powershell
+git submodule update --init --recursive
+hugo version
+sass --version
+hugo server -D
 ```
 
-push 后 GitHub Actions 自动构建发布，约一分钟后线上可见。
+打开 [本地预览](http://localhost:1313/)。`-D` 包含草稿，按 Ctrl+C 停止预览。
 
-## 配置在哪改（FixIt 用 config/_default/ 目录管理配置）
+## 写文章
 
-| 想改什么 | 改哪里 |
-| -------- | ------ |
-| 博客标题 | `config/_default/hugo.toml` → `title` |
-| 站点描述 | `config/_default/params.toml` → `description` |
-| 首页作者卡片（名字、签名、头像、社交链接） | `config/_default/params.toml` → `[author]` / `[home.profile]` / `[social]` |
-| 顶部导航菜单 | `config/_default/menus.toml` |
-| 外观与功能（明暗主题、代码块、目录、搜索等） | `config/_default/params.toml` |
-| 每页文章数、链接格式 | `config/_default/hugo.toml` / `config/_default/permalinks.toml` |
-| 头像 / logo | 图片放 `assets/img/`，在 `params.toml` 的 `[author]` 里填 `avatar = "img/avatar.png"` |
-| **全站字号大小** | `config/_default/params.toml` → `[appearance]` 的 `global_font_size`（当前 `18px`） |
+每篇文章使用一个目录。按主题任选一条命令，新建后编辑生成的 `index.md`，将配图放在同一目录，用 `![截图](screenshot.png)` 引用。
 
-### 觉得字太小 / 太大？改一个值就行
-
-打开 `config/_default/params.toml`，找到 `[appearance]`：
-
-```toml
-global_font_size = "18px"   # 16px = 主题默认（偏小）｜17px 略大｜18px 当前｜20px 很大
+```powershell
+hugo new content posts/my-note/index.md
+hugo new content posts/web_security/my-topic/index.md
+hugo new content "posts/hack the box/Box/my-box/index.md"
+hugo new content posts/writeups/hackmyvm/easy/my-machine/index.md
 ```
 
-标题、代码块、目录、日期等尺寸都按这个基准等比缩放，所以**只改这一个值**，全站一起变大变小。
-改完用 `hugo server -D` 本地预览（保存即刷新），满意再 push 上线。
+| 内容 | 相对 `content/posts/` 的位置 |
+| --- | --- |
+| 独立文章 | `blog-guide/` 等文章目录 |
+| Web 安全笔记 | `web_security/<主题>/` |
+| Hack The Box | `hack the box/<教程>/` 或 `hack the box/Box/<靶机>/` |
+| 靶机复盘 | `writeups/<平台>/[难度]/<靶机>/`，平台包括 `hackmyvm`、`mazesec` 和 `chunqiu` |
 
-## 内容目录结构（怎么归档）
-
-所有内容都在 `content/posts/` 下，按类型分层；**网页地址统一是 `/p/<文件夹名>/`**（与目录层级无关）：
-
-```text
-content/posts/
-├── hello-world/                # 日常文章（随笔 / 技术 / 教程）——直接放这里
-├── blog-guide/
-└── writeups/                   # 靶机写up
-    ├── hackmyvm/
-    │   ├── easy/<靶机名>/
-    │   ├── medium/<靶机名>/
-    │   └── <靶机名>/           # 未标注难度的
-    └── mazesec/
-        ├── easy/<靶机名>/
-        └── medium/<靶机名>/
-```
-
-| 要发什么 | 放哪里 | 新建命令 |
-| -------- | ------ | -------- |
-| 日常文章 | `content/posts/<文章名>/` | `hugo new content posts/我的新文章/index.md` |
-| 靶机写up | `content/posts/writeups/<平台>/<难度>/<靶机名>/` | `hugo new content posts/writeups/hackmyvm/easy/靶机名/index.md` |
-
-靶机写up 的 front matter 记得带上分类和标签（来源 + 难度）：
+[文章模板](archetypes/posts.md) 默认生成草稿。保留生成的日期，填写标题、摘要、分类和标签，准备发布时将 `draft` 改为 `false`。例如复盘文章可以这样填写部分字段。
 
 ```yaml
+description: "记录实验过程和排查思路"
 categories: ["靶机复盘"]
 tags: ["HackMyVM", "Easy"]
+draft: false
 ```
 
-### ⚠️ 放错位置会出问题（必读）
+[文章链接规则](config/_default/permalinks.toml) 使用 `/p/:slugorfilename/`。同名文章即使分属不同平台也可能冲突，可给新文章指定唯一的 `slug`。修改已发布文章的目录名或 slug 前，先用 `hugo list all` 记录旧路径，必要时用 `aliases` 保留旧链接。
 
-**铁律：文章文件夹必须放在 `content/posts/` 下面（里面套几层都行）。**
+## 检查与发布
 
-放到 `content/` 根下的**其他**文件夹（比如 `content/hackthebox/`）**不会报错**，但会变成"独立栏目"，副作用是：网址变成 `/hackthebox/start/`、文章页**缺少日期/分类/标签/目录**、也**不上首页和归档**。
-
-| 写法 | 网址 | 完整文章页 | 上首页 |
-| ---- | ---- | ---------- | ------ |
-| `content/posts/hackthebox/start/index.md` ✅ | `/p/start/` | 有 | 有 |
-| `content/hackthebox/start/index.md` ❌ | `/hackthebox/start/` | 缺元信息区 | 无 |
-
-另外 4 个常见坑（都不报错，但文章会"消失"或异常）：
-
-1. **`draft: true`** —— 不会发布，改成 `false`。
-2. **日期写成"未来"** —— 本站 `buildFuture=false`，未来日期的文章会被**静默跳过**（看起来像没发）。用 `hugo new` 生成的日期是当前时间，不会踩这个坑。
-3. **文件夹名重复** —— 两篇会抢同一个 `/p/<文件夹名>/` 网址。改文件夹名，或在 front matter 里加 `slug: 新的名字`。
-4. **front matter 语法错**（引号不配、冒号后没空格）—— 本地 `hugo` 会报错；**push 前先本地 `hugo --minify` 构建一次**最稳。
-
-> 小提示：主题会自动把**标题首字母大写**（`Start（放在 posts 下）` 会显示成 `Start（放在 Posts 下）`），属正常现象，不用管。
-
-## 文章写法
-
-每篇文章是一个独立文件夹（Page Bundle），图片直接放在文章旁边：
-
-```text
-content/posts/我的新文章/
-├── index.md
-├── cover.jpg       ← 封面图（在 front matter 里写 featured_image: "cover.jpg"）
-└── screenshot.png  ← 正文配图
+```powershell
+.\scripts\check.ps1
+git status --short
+git add -- content/posts/my-note/
+git diff --cached --stat
+git commit -m "新增文章 my-note"
+git push origin main
 ```
 
-front matter 示例（`hugo new` 会自动生成一部分）：
+将示例路径换成实际文章目录。[检查脚本](scripts/check.ps1) 核对部署域名，统计文章与草稿，检查重复链接，再按线上地址在内存中构建。出现警告或错误时检查失败，不覆盖 `public/`。需要本地输出时运行 `hugo --minify --baseURL https://blog.1urkers.cn/`。
 
-```yaml
----
-title: "我的新文章"
-date: 2026-09-10T16:30:00+08:00
-draft: false              # 改成 false 才会发布
-description: "一句话摘要，会显示在列表和搜索里"
-tags: ["标签A", "标签B"]
-categories: ["分类"]
-featured_image: "cover.jpg"   # 可选封面
----
-```
+推送到 `main` 会触发 [GitHub Actions](.github/workflows/deploy.yml) 发布到 GitHub Pages。文章未出现时，检查文章是否位于 `content/posts/`、是否已提交、是否仍为草稿、发布日期是否在未来，再查看 Actions 日志。可用 `hugo list drafts` 和 `hugo list future` 排查。
 
-## 首次部署到 GitHub（只需做一次）
+## 维护入口
 
-1. 在 GitHub 上新建仓库（例如 `blog`；如果叫 `<用户名>.github.io` 就是主页仓库，本配置两种都支持，**不要**在 GitHub 上勾选初始化 README）。
-2. 关联并推送：
+| 需要调整的内容 | 文件或目录 |
+| --- | --- |
+| 站点标题、分页、本地默认地址 | [hugo.toml](config/_default/hugo.toml)，其中 example.com 在部署时由工作流覆盖 |
+| 作者、社交链接、首页、搜索、字号 | [params.toml](config/_default/params.toml)，全站字号由 `[appearance]` 下的 `global_font_size` 控制，当前为 18px |
+| 导航与关于页 | [menus.toml](config/_default/menus.toml)、[about.md](content/about.md) |
+| 头像与背景 | [assets/img/](assets/img/) |
+| 样式与字体 | [custom.scss](assets/scss/custom.scss)、[wenkai.css](assets/css/wenkai.css)、[static/fonts/](static/fonts/) |
+| 主题与本地模板覆盖 | `themes/FixIt/` 为 Git 子模块，项目自定义模板位于 [layouts/](layouts/) |
+| 线上域名 | [static/CNAME](static/CNAME) 与 [deploy.yml](.github/workflows/deploy.yml) 中的 base 需同步修改 |
 
-   ```bash
-   cd D:\MyBlog
-   git remote add origin https://github.com/<你的用户名>/<仓库名>.git
-   git push -u origin main
-   ```
-
-3. Pages **通常无需手动设置**：推送后 GitHub Actions 会自动启用 Pages（已配置 `enablement: true`）。
-   如果第一次没成功，也可以手动来一次：仓库 **Settings → Pages**（直接访问
-   `https://github.com/<用户名>/<仓库名>/settings/pages`），把 **Source** 设为 **GitHub Actions**。
-4. 等待 Actions 跑完（仓库的 Actions 标签页可以看到进度），博客地址：
-   - 普通仓库：`https://<用户名>.github.io/<仓库名>/`
-   - 主页仓库：`https://<用户名>.github.io/`
-
-> 注意：**只有公开仓库（Public）才能免费使用 Pages**。若仓库是 Private，Pages 设置里不会出现 Source 选项，
-> 需要把仓库改为 Public（Settings → General → Danger Zone → Change visibility）或升级付费账号。
-> 部署流程会自动安装 Dart Sass，无需额外设置。
-
-## 常用维护命令
-
-```bash
-hugo --minify                                     # 本地完整构建，输出到 public/
-hugo server -D                                    # 本地实时预览（含草稿）
-git submodule update --remote themes/FixIt        # 升级 FixIt 主题（之后必须本地构建验证）
-hugo env                                          # 查看当前 Hugo 版本
-```
-
-> 说明：构建现在是**零警告**的。此前主题早期写法引起的两条提示（`imaging.quality` 弃用、
-> SCSS 斜杠除法）已在本项目中修复，不需要再关注。
+`public/`、`resources/_gen/` 和 `.hugo_build.lock` 由 Hugo 生成，无需提交。升级主题时执行 `git submodule update --remote themes/FixIt`，重新运行检查并预览首页、文章页和归档页，确认后再提交子模块版本变化。

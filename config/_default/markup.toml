@@ -43,8 +43,8 @@ _merge = "shallow"
     [goldmark.extensions.passthrough]
       enable = true
       [goldmark.extensions.passthrough.delimiters]
-        block = [['\[', '\]'], ['$$', '$$']]
-        inline = [['\(', '\)'], ['$', '$']]
+        block = [['$$', '$$']]
+        inline = [] # 避免把 PHP 变量和 Markdown 转义括号当作公式
 
   [goldmark.parser]
     [goldmark.parser.attribute]

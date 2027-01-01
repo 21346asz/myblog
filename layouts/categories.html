@@ -1,0 +1,19 @@
+{{- $platforms := slice
+  (slice "HackMyVM" "fa-server")
+  (slice "MazeSec" "fa-compass")
+  (slice "HackTheBox" "fa-cube")
+  (slice "春秋云境" "fa-cloud")
+-}}
+<nav class="platform-links" aria-label="按靶场平台浏览">
+  {{- range $platforms -}}
+    {{- $name := index . 0 -}}
+    {{- $icon := index . 1 -}}
+    {{- with site.GetPage (printf "/tags/%s" (lower $name)) -}}
+      <a href="{{ .RelPermalink }}">
+        <i class="fa-solid {{ $icon }}" aria-hidden="true"></i>
+        {{ if eq $name "HackTheBox" }}Hack The Box{{ else }}{{ $name }}{{ end }}
+      </a>
+    {{- end -}}
+  {{- end -}}
+</nav>
+{{ .Render "taxonomies" }}

@@ -1,0 +1,45 @@
+/* Inter 只负责西文，中文和全角标点交给文楷。 */
+@font-face {
+  font-family: "Blog Inter";
+  src: url("/fonts/inter/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  size-adjust: 94.44%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2010-2027, U+20AC;
+}
+
+body {
+  --blog-cn: "WenKai CJK", "LXGW WenKai Screen", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --fi-global-font-family: "Blog Inter", var(--blog-cn);
+  --fi-code-font-family: "JetBrains Mono", Consolas, var(--blog-cn);
+  --fi-code-block-font-size: 0.8333rem;
+  font-family: var(--fi-global-font-family);
+}
+.home .home-profile .home-title,
+.header-title {
+  font-family: "WenKai CJK", "LXGW WenKai Screen", var(--fi-global-font-family);
+}
+#header-desktop .menu-item { font-size: 0.889rem; }
+.page.single .single-title,
+.home.posts .home-posts .summary .single-title {
+  font-size: clamp(1.2rem, 1rem + 0.7vw, 1.445rem);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.page.single .post-meta,
+.home.posts .home-posts .summary .post-meta,
+.home.posts .home-posts .summary .post-tags {
+  font-size: 0.778rem;
+}
+article.page.single #content {
+  line-height: 1.8;
+  letter-spacing: normal;
+}
+article.page.single #content :not(pre) > code:not(.chroma) {
+  font-size: 0.889rem;
+  color: light-dark(#116761, #87e1d3);
+  background: light-dark(#edf5f4, #243936);
+  border-radius: 0.25em;
+  padding: 0.1em 0.32em;
+  overflow-wrap: anywhere;
+}

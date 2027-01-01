@@ -2,7 +2,7 @@
 # 完整参数见 https://fixit.lruihao.cn/zh-cn/docs/getting-started/configuration/params/
 # 未写出的参数沿用主题默认值（默认值定义在 themes/FixIt/hugo.toml）
 
-description = "" # 站点描述（SEO / 社交分享摘要）
+description = "1urkers 的渗透测试笔记，记录靶机复盘、Web 安全、内网渗透等学习与实践。" # 站点描述（SEO / 社交分享摘要）
 keywords = ["博客", "技术", "生活"]
 default_theme = "auto" # 明暗主题：light / dark / auto
 date_format = "2006-01-02"
@@ -23,7 +23,7 @@ date_format = "2006-01-02"
 [home.profile]
   enable = true
   title = "😊1urkers"
-  subtitle = "welcome my blog"
+  subtitle = "渗透测试笔记 · 靶机复盘 · 学习随记"
   typeit = true # 副标题打字机动画
   social = true # 显示社交链接
 
@@ -49,6 +49,8 @@ date_format = "2006-01-02"
 # 文件在 assets/css/wenkai.css，字体在 static/fonts/wenkai/
 [library.css]
   wenkai = "css/wenkai.css"
+  # 注释下一行即可恢复原来的文楷排版
+  reading = "css/reading.css"
 
 # 配色主题：青绿（清爽）
 # 覆盖主题默认 SCSS 变量；颜色须用十六进制或 CSS 函数（如 rgba）
