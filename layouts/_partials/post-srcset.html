@@ -1,0 +1,29 @@
+{{- /* Work down from the original. A smaller width must also save bytes. */ -}}
+{{- $src := . -}}
+{{- $best := len $src.Content -}}
+{{- $full := $src -}}
+{{- if eq $src.MediaType.SubType "png" -}}
+  {{- $webp := $src.Process "webp lossless" -}}
+  {{- if lt (len $webp.Content) $best -}}
+    {{- $full = $webp -}}
+    {{- $best = len $webp.Content -}}
+  {{- end -}}
+{{- end -}}
+{{- $items := slice (printf "%s %dw" $full.RelPermalink $full.Width) -}}
+{{- range slice 1440 1024 768 480 -}}
+  {{- if lt . $src.Width -}}
+    {{- $thumb := $src.Resize (printf "%dx webp q80" .) -}}
+    {{- if eq $src.MediaType.SubType "png" -}}
+      {{- $lossless := $src.Resize (printf "%dx webp lossless" .) -}}
+      {{- if le (len $lossless.Content) (len $thumb.Content) -}}
+        {{- $thumb = $lossless -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $bytes := len $thumb.Content -}}
+    {{- if lt $bytes $best -}}
+      {{- $items = $items | append (printf "%s %dw" $thumb.RelPermalink $thumb.Width) -}}
+      {{- $best = $bytes -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return delimit $items ", " -}}

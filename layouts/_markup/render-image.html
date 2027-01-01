@@ -1,0 +1,18 @@
+{{- $url := urls.Parse .Destination -}}
+{{- $img := false -}}
+{{- if and (eq .Page.Section "posts") (not $url.IsAbs) (not $url.Host) (not $url.RawQuery) (not $url.Fragment) -}}
+  {{- $img = .Page.Resources.Get (strings.TrimPrefix "./" $url.Path) -}}
+{{- end -}}
+{{- if and $img (in (slice "png" "jpeg") $img.MediaType.SubType) -}}
+  {{- if .Title }}<figure>{{ end -}}
+  {{- $set := partial "post-srcset.html" $img -}}
+  <a href="{{ $img.RelPermalink }}" target="_blank" rel="noopener" title="查看原图">
+    <img loading="lazy" decoding="async" src="{{ $img.RelPermalink }}"
+      srcset="{{ $set }}"
+      sizes="auto, (min-width: 1440px) min(60vw - 1rem, 1200px - 1rem), (min-width: 1200px) calc(56vw - 1rem), (min-width: 960px) calc(52vw - 1rem), (min-width: 680px) calc(80vw - 1rem), calc(100vw - 1rem)"
+      width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .PlainText }}">
+  </a>
+  {{- if .Title }}<figcaption class="image-caption">{{ .Title | safeHTML }}</figcaption></figure>{{ end -}}
+{{- else -}}
+  {{- partial "upstream/fixit-image.html" . -}}
+{{- end -}}

@@ -9,3 +9,6 @@
 [[mounts]]
   source = "themes/FixIt/layouts/_partials/plugin/script.html"
   target = "layouts/_partials/upstream/fixit-script.html"
+[[mounts]]
+  source = "themes/FixIt/layouts/_markup/render-image.html"
+  target = "layouts/_partials/upstream/fixit-image.html"
